@@ -31,7 +31,7 @@ img{display:block;max-width:100%}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:80px;padding-top:64px;padding-bottom:110px}
 aside{position:sticky;top:110px;align-self:start;display:grid;gap:22px}
 .me{display:flex;gap:16px;align-items:center}
-.me img{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:3px solid var(--rose)}
+.me img{flex:none;width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:3px solid var(--rose)}
 .me b{display:block;font:500 26px/1.1 var(--serif)}
 .me span{font-size:14px;color:var(--soft)}
 aside p{font-size:15px;color:var(--soft);line-height:1.6}
