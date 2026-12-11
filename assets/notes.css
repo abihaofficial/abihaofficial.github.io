@@ -28,7 +28,7 @@ img{display:block;max-width:100%}
 .btn.solid:hover{background:var(--ink);border-color:var(--ink)}
 .nav .btn.solid{background:var(--rose);border-color:var(--rose);color:var(--forest)}
 
-.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:80px;padding:64px 0 110px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:80px;padding-top:64px;padding-bottom:110px}
 aside{position:sticky;top:110px;align-self:start;display:grid;gap:22px}
 .me{display:flex;gap:16px;align-items:center}
 .me img{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:3px solid var(--rose)}
@@ -93,7 +93,7 @@ footer a{text-decoration:none}
 footer a:hover{color:var(--paper)}
 
 @media (max-width:960px){
-  .layout{grid-template-columns:1fr;gap:44px;padding-top:40px}
+  .layout{grid-template-columns:minmax(0,1fr);gap:44px;padding-top:40px}
   aside{position:static;order:2;border-top:1px solid var(--ink);padding-top:34px}
   .links{display:none}
 }
