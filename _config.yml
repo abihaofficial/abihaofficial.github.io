@@ -1,0 +1,19 @@
+title: Abiha
+description: Notes on strategy, building programmes from zero, partnerships, and how AI is changing who gets to tell the story.
+url: https://abihaofficial.github.io
+baseurl: ""
+author: Abiha
+timezone: Asia/Karachi
+permalink: /notes/:title/
+plugins:
+  - jekyll-feed
+feed:
+  path: notes/feed.xml
+exclude:
+  - share.html
+  - README.md
+
+# Newsletter: once you open a free Buttondown or Substack, paste its signup link here
+# (for example https://buttondown.com/abiha). Until then, the subscribe box asks
+# readers to email you or follow on LinkedIn.
+subscribe_url: ""
