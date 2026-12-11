@@ -1,0 +1,36 @@
+---
+layout: notes-base
+title: Notes
+---
+<h1 class="page-title">Notes</h1>
+<p class="intro">Short pieces on strategy, building programmes, partnerships and the future of work.</p>
+
+<div class="search" style="margin-bottom:34px">
+  <input id="q" type="search" placeholder="Search the notes" aria-label="Search the notes">
+</div>
+<p id="none" class="empty hidden">No notes match that search yet.</p>
+
+{% if site.posts.size == 0 %}
+<p class="empty">The first notes are on their way. Follow on LinkedIn to catch them.</p>
+{% endif %}
+
+{% for post in site.posts limit: 10 %}
+<article class="note" data-search="{{ post.title | downcase | escape }} {{ post.content | strip_html | strip_newlines | downcase | escape }}">
+  <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+  <div class="body">
+{{ post.content }}
+  </div>
+  <div class="meta"><span>{{ post.date | date: "%-d %B %Y" }}</span> · <a href="{{ post.url | relative_url }}">Permalink</a> · <button type="button" data-share="{{ post.url | absolute_url }}">Copy link</button></div>
+</article>
+{% endfor %}
+
+{% if site.posts.size > 10 %}
+<div class="archive">
+  <h3>Earlier notes</h3>
+  <ul>
+  {% for post in site.posts offset: 10 %}
+    <li data-search="{{ post.title | downcase | escape }} {{ post.content | strip_html | strip_newlines | downcase | escape }}"><span>{{ post.date | date: "%-d %b %Y" }}</span><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+  {% endfor %}
+  </ul>
+</div>
+{% endif %}
