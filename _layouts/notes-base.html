@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% if page.title and page.layout == "note" %}{% assign t = page.title | append: " | Abiha" %}{% else %}{% assign t = "Notes | Abiha" %}{% endif %}
+{% if page.excerpt and page.layout == "note" %}{% assign d = page.excerpt | strip_html | strip_newlines | truncate: 158 %}{% else %}{% assign d = site.description %}{% endif %}
+<title>{{ t }}</title>
+<meta name="description" content="{{ d | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="{% if page.layout == 'note' %}article{% else %}website{% endif %}">
+<meta property="og:site_name" content="Abiha">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:title" content="{{ t | escape }}">
+<meta property="og:description" content="{{ d | escape }}">
+<meta property="og:image" content="{{ '/share-2026.jpg' | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#123A2F">
+<link rel="alternate" type="application/rss+xml" title="Abiha's notes" href="{{ '/notes/feed.xml' | relative_url }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23123A2F'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='38' fill='%23F2B8C3'%3Ea%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Geist:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/notes.css' | relative_url }}">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap in">
+    <a class="brand" href="{{ '/' | relative_url }}"><i>a</i>Abiha</a>
+    <nav class="links">
+      <a href="{{ '/#services' | relative_url }}">Services</a>
+      <a href="{{ '/#work' | relative_url }}">Work</a>
+      <a href="{{ '/notes/' | relative_url }}" class="on">Notes</a>
+      <a href="{{ '/#speaking' | relative_url }}">Speaking</a>
+      <a href="{{ '/#about' | relative_url }}">About</a>
+    </nav>
+    <a class="btn solid" href="{{ '/#contact' | relative_url }}">Get in touch</a>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <main class="col">
+{{ content }}
+  </main>
+
+  <aside>
+    <div class="me">
+      <img src="{{ '/abiha%202024.jpeg' | relative_url }}" alt="Portrait of Abiha">
+      <div><b>Abiha</b><span>Strategist and programme builder. Schwarzman Scholar. Lahore, working worldwide.</span></div>
+    </div>
+    <p>Short notes on strategy, building programmes from zero, partnerships, and how AI is changing who gets to tell the story.</p>
+    <div class="sub">
+      <b>Get the notes</b>
+      {% if site.subscribe_url and site.subscribe_url != "" %}
+      <p>New notes by email. Unsubscribe any time.</p>
+      <div class="row"><a class="btn solid" href="{{ site.subscribe_url }}" target="_blank" rel="noopener">Subscribe</a></div>
+      {% else %}
+      <p>Follow along on LinkedIn, or email me and I'll add you to the list.</p>
+      <div class="row">
+        <a class="btn solid" href="https://linkedin.com/in/abihafnu" target="_blank" rel="noopener">Follow</a>
+        <a class="btn" href="mailto:abiha@alumni.schwarzmanscholars.org?subject=Add%20me%20to%20your%20notes">Email</a>
+      </div>
+      {% endif %}
+    </div>
+    <div class="side-links">
+      <a href="{{ '/notes/' | relative_url }}">All notes</a>
+      <a href="{{ '/notes/feed.xml' | relative_url }}">RSS feed</a>
+      <a href="{{ '/#services' | relative_url }}">Work with me</a>
+      <a href="{{ '/#speaking' | relative_url }}">Invite me to speak</a>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="wrap in">
+    <span>© {{ site.time | date: "%Y" }} Abiha. Lahore.</span>
+    <span><a href="{{ '/' | relative_url }}">Home</a> · <a href="{{ '/notes/' | relative_url }}">Notes</a> · <a href="https://linkedin.com/in/abihafnu" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+<script>
+{
+document.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',()=>{
+  const url=b.dataset.share;
+  if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>{b.textContent='Link copied';setTimeout(()=>b.textContent='Copy link',2000)}).catch(()=>{});
+}));
+const q=document.getElementById('q');
+if(q){
+  const items=[...document.querySelectorAll('[data-search]')];
+  const none=document.getElementById('none');
+  q.addEventListener('input',()=>{
+    const v=q.value.trim().toLowerCase();let shown=0;
+    items.forEach(n=>{const hit=!v||n.dataset.search.includes(v);n.classList.toggle('hidden',!hit);if(hit)shown++});
+    if(none)none.classList.toggle('hidden',shown>0||!v);
+  });
+}
+}
+</script>
+</body>
+</html>
